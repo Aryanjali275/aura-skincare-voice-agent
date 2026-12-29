@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import './AriaAssistant.css'
 import vapi from './vapi'
 
-function AriaAssistant({ onClose }) {
+function AriaAssistant({ onClose, settings }) {
   const [status, setStatus] = useState('Idle')
   const [error, setError] = useState('')
   const [messages, setMessages] = useState([])
@@ -25,10 +25,7 @@ function AriaAssistant({ onClose }) {
       ) {
         setMessages(previous => [
           ...previous,
-          {
-            role: message.role,
-            text: message.transcript
-          }
+          { role: message.role, text: message.transcript }
         ])
       }
     }
@@ -63,8 +60,41 @@ function AriaAssistant({ onClose }) {
         throw new Error('Assistant ID is missing.')
       }
 
+      const toneInstructions = {
+        Friendly: 'Speak warmly, casually and welcomingly.',
+        Formal: 'Speak professionally, respectfully and politely.',
+        Empathetic: 'Be understanding, patient and compassionate.'
+      }
+
+      const responseLengthInstructions = {
+        Short: 'Keep answers brief and direct.',
+        Detailed: 'Give clear explanations with useful details.'
+      }
+
+      const languageInstructions = {
+        Auto: 'Automatically match the language used by the customer.',
+        English: 'Respond in English.',
+        Hindi: 'Respond in Hindi.',
+        Hinglish: 'Respond in natural Hinglish.'
+      }
+
+      const assistantOverrides = {
+        variableValues: {
+          toneInstructions: toneInstructions[settings?.tone] || toneInstructions.Friendly,
+          responseLengthInstructions:
+            responseLengthInstructions[settings?.responseLength] ||
+            responseLengthInstructions.Short,
+          languageInstructions:
+            languageInstructions[settings?.language] ||
+            languageInstructions.Auto,
+          customInstructions: settings?.customInstructions || 'No additional instructions.'
+        }
+      }
+
       setStatus('Connecting')
-      await vapi.start(assistantId)
+
+      await vapi.start(assistantId, assistantOverrides)
+
     } catch (err) {
       console.error('Call start failed:', err)
       setError('Could not start the call. Check your Vapi settings and microphone permission.')
@@ -73,14 +103,21 @@ function AriaAssistant({ onClose }) {
   }
 
   const endCall = async () => {
-    await vapi.stop()
-    setStatus('Idle')
+    try {
+      await vapi.stop()
+      setStatus('Idle')
+    } catch (err) {
+      console.error('Call end failed:', err)
+    }
   }
 
   return (
     <div className="aria-overlay">
       <div className="aria-window">
-        <button className="aria-close" onClick={onClose}>×</button>
+
+        <button className="aria-close" onClick={onClose}>
+          ×
+        </button>
 
         <div className="aria-header">
           <span className="aria-symbol">✧</span>
@@ -115,7 +152,9 @@ function AriaAssistant({ onClose }) {
 
           {messages.map((message, index) => (
             <div className="aria-message" key={index}>
-              <strong>{message.role === 'assistant' ? 'ARIA' : 'YOU'}</strong>
+              <strong>
+                {message.role === 'assistant' ? 'ARIA' : 'YOU'}
+              </strong>
               <p>{message.text}</p>
             </div>
           ))}
@@ -137,7 +176,10 @@ function AriaAssistant({ onClose }) {
           </button>
         </div>
 
-        <p className="aria-footer">A little luxury, a lot of care.</p>
+        <p className="aria-footer">
+          A little luxury, a lot of care.
+        </p>
+
       </div>
     </div>
   )

@@ -1,29 +1,51 @@
+
 import AriaAssistant from './assistant/AriaAssistant'
+import ManagerPanel from './components/ManagerPanel'
 import { useState, useEffect } from 'react'
 import { getPolicies } from './api'
 import './index.css'
 
+const DEFAULT_SETTINGS = {
+  tone: 'Friendly',
+  speed: 1,
+  language: 'Auto',
+  responseLength: 'Short',
+  customInstructions: ''
+}
+
 function App() {
   const [showSupport, setShowSupport] = useState(false)
+  const [showManager, setShowManager] = useState(false)
+
+  const [settings, setSettings] = useState(() => {
+    try {
+      const saved = localStorage.getItem('ariaSettings')
+      return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS
+    } catch {
+      return DEFAULT_SETTINGS
+    }
+  })
+
   useEffect(() => {
-  getPolicies()
-    .then(data => {
-      console.log('Backend connected! Policies:', data)
-    })
-    .catch(error => {
-      console.error('Backend connection failed:', error)
-    })
-}, [])
+    localStorage.setItem('ariaSettings', JSON.stringify(settings))
+  }, [settings])
+
+  useEffect(() => {
+    getPolicies()
+      .then(data => {
+        console.log('Backend connected! Policies:', data)
+      })
+      .catch(error => {
+        console.error('Backend connection failed:', error)
+      })
+  }, [])
 
   return (
     <div className="website">
-
-      {/* Announcement Bar */}
       <div className="announcement">
         A LITTLE LUXURY, A LOT OF LOVE FOR YOUR SKIN
       </div>
 
-      {/* Navigation */}
       <nav className="navbar">
         <div className="nav-links">
           <a href="#home">HOME</a>
@@ -41,34 +63,38 @@ function App() {
           <a href="#search">SEARCH</a>
           <a href="#account">ACCOUNT</a>
           <a href="#bag">BAG (0)</a>
+          <button onClick={() => setShowManager(!showManager)}>
+            MANAGER
+          </button>
         </div>
       </nav>
 
-      {/* Hero Section */}
+      {showManager && (
+        <ManagerPanel
+          settings={settings}
+          onSettingsChange={setSettings}
+        />
+      )}
+
       <section className="hero" id="home">
         <div className="hero-image"></div>
-
         <div className="hero-content">
           <p className="eyebrow">THE BEAUTY OF NATURE</p>
-
           <h1>
             Nature's touch.
             <br />
             Timeless beauty.
           </h1>
-
           <p className="hero-description">
             Discover thoughtfully crafted skincare rituals
             inspired by the beauty and wisdom of nature.
           </p>
-
           <a href="#collections" className="shop-button">
             EXPLORE COLLECTION
           </a>
         </div>
       </section>
 
-      {/* Introduction */}
       <section className="intro" id="story">
         <p className="eyebrow">A RITUAL OF SELF LOVE</p>
         <h2>Beauty that begins with nature.</h2>
@@ -78,7 +104,6 @@ function App() {
         </p>
       </section>
 
-      {/* Bestsellers */}
       <section className="bestsellers" id="bestsellers">
         <div className="section-heading">
           <div>
@@ -121,7 +146,6 @@ function App() {
         </div>
       </section>
 
-      {/* Brand Banner */}
       <section className="brand-banner" id="collections">
         <p className="eyebrow">YOUR SKIN DESERVES THE BEST</p>
         <h2>Make every day a skincare ritual.</h2>
@@ -130,16 +154,12 @@ function App() {
         </a>
       </section>
 
-      {/* Footer */}
       <footer>
         <h2>AURA SKINCARE</h2>
         <p>Inspired by nature. Created with care.</p>
         <p>© 2026 Aura Skincare. All rights reserved.</p>
       </footer>
 
-      {/* Aria Support Button */}
-      
-      {/* Aria Support Button */}
       <button
         className="aria-button"
         onClick={() => setShowSupport(!showSupport)}
@@ -147,13 +167,12 @@ function App() {
         <span>✧</span> TALK TO ARIA
       </button>
 
-      {/* Aria Assistant */}
       {showSupport && (
         <AriaAssistant
+          settings={settings}
           onClose={() => setShowSupport(false)}
         />
       )}
-
     </div>
   )
 }

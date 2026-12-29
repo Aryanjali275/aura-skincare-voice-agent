@@ -1,0 +1,64 @@
+
+.manager-panel {
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 35px;
+  background: #f8f5ed;
+  border: 1px solid #ded8c9;
+  border-radius: 12px;
+  color: #263d2b;
+  font-family: Arial, sans-serif;
+}
+
+.manager-panel h2 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.manager-panel p {
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.manager-panel label {
+  display: block;
+  margin: 22px 0 9px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.manager-panel select,
+.manager-panel textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5d0c3;
+  border-radius: 5px;
+  background: #fff;
+  color: #263d2b;
+  font-size: 14px;
+}
+
+.manager-panel input[type="range"] {
+  width: 100%;
+  accent-color: #405b42;
+}
+
+.manager-panel textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.manager-panel button {
+  margin-top: 25px;
+  padding: 13px 22px;
+  background: #344d37;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.manager-panel button:hover {
+  background: #263d2b;
+}
