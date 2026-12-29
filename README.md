@@ -250,7 +250,6 @@ Aria follows the official Aura Skincare policies:
 - Customer order information requires verification.
 - Backend validation enforces order cancellation restrictions.
 
-Never commit private API credentials to GitHub.
 
 ## 11. Current Development Status
 
@@ -264,22 +263,13 @@ The following components have been implemented and tested locally:
 - Simulated human handoff.
 - Call record storage and retrieval APIs.
 
-Additional assignment requirements still require implementation and verification, including complete live voice-tool integration, voice selection and preview, live speaking-speed control, enhanced call history interface, demo data reset, and the selected Section 4 extension.
-
 ## 12. Future Improvements
 
 - Complete real-time integration between Vapi and backend tools.
 - Add multiple voice options with previews.
-- Improve multilingual support for English, Hindi and Hinglish.
-- Add live call analytics and response-time tracking.
-- Build a manager dashboard for reviewing customer interactions.
 
 ## 13. Repository
 
 GitHub: https://github.com/Aryanjali275/aura-skincare-voice-agent
 
----
 
-**Aura Skincare – AI-Powered Customer Support Assistant**
-
-Developed as part of the DataStraw AI + Tech Intern Hiring Assignment.
