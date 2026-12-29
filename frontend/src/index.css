@@ -1,0 +1,333 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@import "tailwindcss";
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #354333;
+  background: #f8f5ef;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.announcement {
+  background: #354333;
+  color: #fff;
+  text-align: center;
+  padding: 11px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.navbar {
+  min-height: 100px;
+  padding: 20px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f8f5ef;
+  position: relative;
+}
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.brand-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 39px;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.brand-logo span {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9px;
+  letter-spacing: 5px;
+}
+
+.hero {
+  min-height: 590px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #ded9c9;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(25,35,25,0.65),
+      rgba(25,35,25,0.05)
+    ),
+    url('https://classicfamilyspa.com/assets/facial-detail-BClMtaSr.jpg')
+    center / cover no-repeat;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  color: white;
+  max-width: 650px;
+  padding: 70px 8%;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(45px, 5vw, 68px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 22px;
+  white-space: nowrap;
+}
+
+.hero-description {
+  font-size: 13px;
+  line-height: 2;
+  max-width: 390px;
+  margin-bottom: 30px;
+}
+
+.shop-button,
+.light-button {
+  display: inline-block;
+  border: 1px solid white;
+  background: #354333;
+  color: white;
+  padding: 16px 25px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.intro {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.intro h2,
+.section-heading h2,
+.brand-banner h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(35px, 4vw, 49px);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.intro > p:last-child {
+  font-size: 12px;
+  line-height: 2;
+  max-width: 550px;
+  margin: auto;
+  color: #77786e;
+}
+
+.bestsellers {
+  padding: 60px 7% 100px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.section-heading > a {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.product-card img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  margin-top: 17px;
+}
+
+.product-card p {
+  color: #858477;
+  font-size: 11px;
+  margin: 8px 0;
+}
+
+.product-card strong {
+  font-size: 12px;
+}
+
+.brand-banner {
+  background: #354333;
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.brand-banner h2 {
+  margin-bottom: 30px;
+}
+
+.light-button {
+  background: transparent;
+}
+
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  line-height: 2.5;
+  font-size: 11px;
+}
+
+footer h2 {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 5px;
+  font-weight: 400;
+}
+
+.aria-button {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  background: #354333;
+  color: white;
+  border: none;
+  border-radius: 40px;
+  padding: 16px 23px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 20px #0002;
+  z-index: 10;
+}
+
+.aria-button span {
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+.support-panel {
+  position: fixed;
+  z-index: 11;
+  right: 25px;
+  bottom: 90px;
+  width: min(340px, calc(100vw - 40px));
+  padding: 30px;
+  background: #f8f5ef;
+  box-shadow: 0 5px 35px #0003;
+  line-height: 1.8;
+}
+
+.support-panel h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.support-panel p:not(.eyebrow) {
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.support-panel small {
+  display: block;
+  font-size: 9px;
+  margin-top: 15px;
+  color: #777;
+}
+
+.close-button {
+  float: right;
+  border: none;
+  background: none;
+  font-size: 25px;
+}
+
+@media (max-width: 800px) {
+  .navbar {
+    min-height: 80px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+    gap: 12px;
+    font-size: 9px;
+  }
+
+  .brand-logo {
+    position: static;
+    transform: none;
+    font-size: 27px;
+    letter-spacing: 4px;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card img {
+    height: 400px;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}

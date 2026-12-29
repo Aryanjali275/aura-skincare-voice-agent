@@ -1,0 +1,183 @@
+
+.aria-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(25, 35, 25, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.aria-window {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #f8f5ef;
+  padding: 38px;
+  text-align: center;
+  color: #354333;
+  box-shadow: 0 15px 60px #0003;
+}
+
+.aria-close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  color: #354333;
+}
+
+.aria-header {
+  margin-bottom: 25px;
+}
+
+.aria-symbol {
+  font-size: 28px;
+}
+
+.aria-header > p {
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin: 10px 0;
+}
+
+.aria-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px;
+  font-weight: 400;
+}
+
+.aria-header > span:last-child {
+  font-size: 10px;
+  color: #777;
+}
+
+.aria-avatar {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #e8e6d9;
+  display: grid;
+  place-items: center;
+  margin: 20px auto;
+  font-size: 38px;
+  color: #354333;
+}
+
+.aria-window > h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.aria-description {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #777;
+  margin: 12px 0 22px;
+}
+
+.aria-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: 11px;
+  margin: 20px 0;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: #999;
+  border-radius: 50%;
+}
+
+.status-dot.active {
+  background: #43854a;
+}
+
+.aria-transcript {
+  text-align: left;
+  background: #efede5;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.transcript-label {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.aria-message {
+  border-left: 2px solid #71816a;
+  padding-left: 12px;
+  margin-bottom: 12px;
+}
+
+.aria-message strong {
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.aria-message p {
+  font-size: 11px;
+  margin-top: 5px;
+  line-height: 1.6;
+}
+
+.aria-error {
+  color: #b3261e;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.aria-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.aria-controls button {
+  flex: 1;
+  padding: 15px 8px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.aria-start {
+  background: #354333;
+  color: white;
+  border: 1px solid #354333;
+}
+
+.aria-start:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.aria-end {
+  background: transparent;
+  color: #354333;
+  border: 1px solid #354333;
+}
+
+.aria-footer {
+  margin-top: 22px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: #777;
+}
+
+@media (max-width: 500px) {
+  .aria-window {
+    padding: 28px 20px;
+  }
+}
